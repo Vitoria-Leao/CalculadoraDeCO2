@@ -1,0 +1,372 @@
+/* Eco-friendly Calculator Styles */
+
+/* Reset and Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Oswald', sans-serif;
+    line-height: 1.6;
+    color: var(--color-text);
+    background-color: var(--color-primary);
+    min-height: 100vh;
+}
+
+/* Layout */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: var(--spacing-md);
+}
+
+main {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+/* Header */
+header {
+    background-color: var(--color-white);
+    box-shadow: var(--shadow-md);
+    padding: var(--spacing-lg);
+    margin-bottom: var(--spacing-xl);
+    border-radius: var(--radius);
+    text-align: center;
+}
+
+header h1 {
+    font-size: 2rem;
+    color: var(--color-primary);
+    margin-bottom: var(--spacing-md);
+}
+
+header p {
+    font-size: 0.95rem;
+    color: var(--color-text-light);
+}
+
+/* Sections */
+section {
+    margin: var(--spacing-lg) auto;
+    background-color: var(--color-white);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    padding: var(--spacing-lg);
+    text-align: center;
+}
+
+/* Calculator Form */
+.calculator {
+    background-color: var(--color-white);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+    padding: var(--spacing-xl);
+    text-align: center;
+}
+
+.calculator__form {
+    display: flex;
+    flex-direction: column;
+    max-width: 400px;
+    margin: 0 auto;
+}
+
+.calculator__group {
+    margin-bottom: var(--spacing-lg);
+}
+
+label {
+    display: block;
+    font-weight: 700;
+    margin-bottom: var(--spacing-xs);
+    color: var(--color-text);
+}
+
+/* Alinha labels à esquerda e aumenta levemente o tamanho (menor que o header da seção) */
+.calculator__group label,
+.calculator__label {
+    text-align: left !important;
+    font-size: 1.25rem !important;
+}
+
+.calculator__input {
+    font-family: 'Oswald', sans-serif !important;
+}
+
+input:not([type="radio"]):not([type="checkbox"]),
+select,
+button,
+textarea {
+    width: 100%;
+    padding: 0.9rem 1rem;
+    margin-bottom: 0;
+    border: 1px solid var(--color-primary);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
+    font-size: 1rem;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    font-family: 'Oswald', sans-serif !important;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+}
+
+input:focus,
+select:focus {
+    outline: none;
+    border-color: var(--color-secondary);
+    box-shadow: var(--shadow-md);
+}
+
+input[type="radio"],
+input[type="checkbox"] {
+    width: auto;
+    margin-right: 0.5rem;
+}
+
+.calculator__checkbox-label {
+    font-weight: 700;
+    color: var(--color-text);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+}
+
+/* Placeholder font override */
+input::placeholder,
+textarea::placeholder {
+    font-family: 'Oswald', sans-serif !important;
+    color: var(--color-text-light);
+}
+
+/* For WebKit-specific placeholder selectors */
+input::-webkit-input-placeholder,
+textarea::-webkit-input-placeholder {
+    font-family: 'Oswald', sans-serif !important;
+}
+
+/* Ensure button text uses Oswald */
+button {
+    font-family: 'Oswald', sans-serif !important;
+}
+
+button {
+    background-color: var(--color-primary);
+    color: var(--color-white);
+    border: none;
+    cursor: pointer;
+    font-weight: 700;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+button:hover {
+    background-color: var(--color-secondary);
+    transform: translateY(-1px);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+.calculator__help-text {
+    color: var(--color-text-light);
+    font-size: 0.875rem;
+    margin-top: var(--spacing-xs);
+}
+
+/* Transport Options */
+.calculator__transport-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--spacing-sm);
+    margin: 10px 0;
+}
+
+.calculator__transport-option {
+    position: relative;
+}
+
+.calculator__transport-option input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.calculator__transport-option label {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding: 1rem;
+    border: 1px solid var(--color-primary);
+    border-radius: var(--radius);
+    background-color: var(--color-white);
+    color: var(--color-text);
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+    box-shadow: var(--shadow-sm);
+    min-height: 120px;
+}
+
+.calculator__transport-icon {
+    font-size: 2.5rem;
+    line-height: 1;
+    margin-bottom: 0.75rem;
+}
+
+.calculator__transport-name {
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+.calculator__transport-option input:checked + label {
+    background-color: var(--color-secondary);
+    color: var(--color-white);
+    box-shadow: var(--shadow-md);
+    transform: translateY(-1px);
+}
+
+.calculator__transport-option label:hover {
+    box-shadow: var(--shadow-md);
+    transform: translateY(-1px);
+}
+
+/* Results Cards */
+.result-card,
+.comparison-card,
+.credits-card {
+    background-color: var(--color-bg);
+    border-radius: var(--radius);
+    padding: var(--spacing-lg);
+    margin: var(--spacing-md) 0;
+    box-shadow: var(--shadow-sm);
+}
+
+.result-card h3,
+.comparison-card h3,
+.credits-card h3 {
+    color: var(--color-primary);
+    margin-bottom: var(--spacing-md);
+}
+
+/* Titles/labels styling requested: Rota, Distância, Emissões, Transporte, Economia */
+.results_card__title,
+.results_card__content .results_card__route,
+.results_card__content .results_card__value,
+.results_card__title {
+    font-size: 1.125rem !important; /* slightly larger */
+    color: #374151 !important; /* dark gray */
+    font-weight: 700 !important;
+}
+
+/* Remove bold specifically for transport name in results (was forced earlier) */
+.results_card__transport-name {
+    font-weight: 400 !important;
+}
+
+/* Comparison section: transport mode names */
+.comparison__item__label {
+    font-size: 1.125rem !important;
+    color: #374151 !important;
+    font-weight: 700 !important;
+}
+
+/* Carbon credits labels */
+.carbon-credits__card__title,
+.carbon-credits__price-scale__label,
+.carbon-credits__card__helper {
+    font-size: 1.125rem !important;
+    color: #374151 !important;
+    font-weight: 700 !important;
+}
+
+/* Specific small labels inside price scale for Min/Max */
+.carbon-credits__price-scale__label {
+    font-size: 0.875rem !important;
+    color: #374151 !important;
+    font-weight: 600 !important;
+}
+
+.comparison-card ul {
+    list-style: none;
+    padding: 0;
+}
+
+.comparison-card li {
+    padding: var(--spacing-sm);
+    margin: var(--spacing-xs) 0;
+    border-radius: var(--radius);
+    background-color: var(--color-white);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.comparison-card li.current {
+    background-color: var(--color-accent);
+    color: var(--color-white);
+}
+
+/* Footer */
+footer {
+    max-width: 900px;
+    margin: 0 auto var(--spacing-lg);
+    background-color: var(--color-white);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    padding: var(--spacing-lg);
+    text-align: center;
+    color: var(--color-text-light);
+}
+
+/* Utility Classes */
+.hidden {
+    display: none !important;
+}
+
+.section-title {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--color-primary);
+    margin-bottom: var(--spacing-lg);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .calculator__transport-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .calculator__transport-option label {
+        min-height: 100px;
+        padding: 0.75rem;
+    }
+
+    .calculator__transport-icon {
+        font-size: 2rem;
+        margin-bottom: 0.5rem;
+    }
+
+    header h1 {
+        font-size: 1.5rem;
+    }
+
+    .section-title {
+        font-size: 1.5rem;
+    }
+}
+
+/* Subtítulos das seções aprimorados */
+.section-subtitle {
+    font-size: 1.5rem !important;
+    color: #374151 !important; /* cinza escuro */
+    font-weight: 700 !important;
+    margin-bottom: var(--spacing-md) !important;
+    text-align: left !important;
+}

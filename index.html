@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de Emissão de CO2</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* Variáveis de cores - Paleta Eco-friendly */
+        :root {
+            --color-primary: #10b981;
+            --color-secondary: #059669;
+            --color-accent: #34d399;
+            --color-danger: #ef4444;
+            --color-warning: #f59e0b;
+            --color-info: #3b8216;
+            --color-text: #1f2937;
+            --color-text-light: #6b7280;
+            --color-bg: #f3f4f6;
+            --color-white: #ffffff;
+
+            /* Escala de espaçamento */
+            --spacing-xs: 0.5rem;
+            --spacing-sm: 0.75rem;
+            --spacing-md: 1rem;
+            --spacing-lg: 1.5rem;
+            --spacing-xl: 3rem;
+
+            /* Border radius */
+            --radius: 0.5rem;
+            --radius-lg: 1rem;
+
+            /* Sombras */
+            --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Reset Universal */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* Estilos Base */
+        body {
+            font-family: 'Oswald', sans-serif;
+            min-height: 100vh;
+            color: var(--color-text);
+            background-color: var(--color-bg);
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: var(--spacing-md);
+        }
+
+        /* Estilos básicos para visualização; em produção, use um arquivo CSS separado */
+        body { font-family: 'Oswald', sans-serif; background-color: var(--color-primary); padding: var(--spacing-lg); }
+        main { max-width: 900px; margin: 0 auto; }
+        header, footer { text-align: center; }
+        section { margin: var(--spacing-lg) auto; background-color: var(--color-white); border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); padding: var(--spacing-lg); text-align: center; }
+        .calculator { text-align: center; }
+        .calculator__form { display: flex; flex-direction: column; max-width: 400px; margin: 0 auto; }
+        .calculator__group { margin-bottom: var(--spacing-lg); }
+        label { display: block; font-weight: 700; margin-bottom: var(--spacing-xs); }
+        input:not([type="radio"]):not([type="checkbox"]), select, button { width: 100%; padding: 0.9rem 1rem; margin-bottom: 0; border: 1px solid var(--color-primary); border-radius: var(--radius); box-shadow: var(--shadow-sm); }
+        input[type="radio"], input[type="checkbox"] { width: auto; margin-right: 0.5rem; }
+        .calculator__checkbox-label { font-weight: 700; color: var(--color-text); display: flex; align-items: center; gap: 0.5rem; }
+        button { background-color: var(--color-primary); color: var(--color-white); border: none; cursor: pointer; }
+        button:hover { background-color: var(--color-secondary); }
+        .calculator__help-text { color: var(--color-text-light); font-size: 0.875rem; margin-top: var(--spacing-xs); }
+        #resultado { margin-top: 20px; padding: 10px; background-color: #f0f0f0; border-radius: 5px; }
+        .calculator__transport-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--spacing-sm); margin: 10px 0; }
+        .calculator__transport-option {
+            position: relative;
+        }
+        .calculator__transport-option input {
+            position: absolute;
+            opacity: 0;
+            pointer-events: none;
+        }
+        .calculator__transport-option label {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            padding: 1rem;
+            border: 1px solid var(--color-primary);
+            border-radius: var(--radius);
+            background-color: var(--color-white);
+            color: var(--color-text);
+            text-align: center;
+            cursor: pointer;
+            transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+            box-shadow: var(--shadow-sm);
+        }
+        .calculator__transport-icon {
+            font-size: 2.5rem;
+            line-height: 1;
+            margin-bottom: 0.75rem;
+        }
+        .calculator__transport-name {
+            font-size: 1rem;
+            font-weight: 700;
+        }
+        .calculator__transport-option input:checked + label {
+            background-color: var(--color-secondary);
+            color: var(--color-white);
+            box-shadow: var(--shadow-md);
+            transform: translateY(-1px);
+        }
+        .calculator__transport-option label:hover {
+            box-shadow: var(--shadow-md);
+            transform: translateY(-1px);
+        }
+        .calculator {
+            background-color: var(--color-white);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-lg);
+            padding: var(--spacing-xl);
+        }
+        .hidden {
+            display: none !important;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--color-primary);
+            margin-bottom: var(--spacing-lg);
+        }
+
+        /* Header Styles */
+        header {
+            background-color: var(--color-white);
+            box-shadow: var(--shadow-md);
+            padding: var(--spacing-lg);
+            margin-bottom: var(--spacing-xl);
+            border-radius: var(--radius);
+        }
+
+        header h1 {
+            font-size: 2rem;
+            color: var(--color-primary);
+            margin-bottom: var(--spacing-md);
+        }
+
+        header p {
+            font-size: 0.95rem;
+            color: var(--color-text-light);
+        }
+        /* Overrides específicos para garantir aplicação dos estilos desejados */
+        .calculator__label {
+            text-align: left;
+            font-size: 1.25rem; /* maior que o texto normal, menor que header */
+            display: block;
+            color: var(--color-text);
+        }
+
+        .calculator__input {
+            font-family: 'Oswald', sans-serif !important;
+        }
+
+        input::placeholder,
+        textarea::placeholder {
+            font-family: 'Oswald', sans-serif !important;
+            color: var(--color-text-light);
+        }
+
+        .section-subtitle {
+            font-size: 1.5rem;
+            color: #374151; /* cinza escuro */
+            font-weight: 700;
+            margin-bottom: var(--spacing-md);
+            text-align: left;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Calculadora de Emissão de CO2 🌿</h1>
+        <p>Esta ferramenta ajuda você a calcular e conscientizar sobre suas emissões de dióxido de carbono, promovendo ações sustentáveis para reduzir o impacto ambiental.</p>
+    </header>
+
+    <main>
+        <section id="formulario" class="calculator calculator__section">
+            <h2>Insira os Dados de Transporte</h2>
+            <form id="calculator-form" class="calculator__form">
+                <div class="calculator__group">
+                    <label class="calculator__label" for="origem" style="text-align:left; font-size:1.25rem;">Origem:</label>
+                    <input class="calculator__input" type="text" id="origem" name="origem" list="lista-cidades" required placeholder="Digite a cidade de origem" aria-label="Origem" style="font-family:'Oswald',sans-serif;">
+                </div>
+
+                <div class="calculator__group">
+                    <label class="calculator__label" for="destino" style="text-align:left; font-size:1.25rem;">Destino:</label>
+                    <input class="calculator__input" type="text" id="destino" name="destino" list="lista-cidades" required placeholder="Digite a cidade de destino" aria-label="Destino" style="font-family:'Oswald',sans-serif;">
+                </div>
+
+                <div class="calculator__group">
+                    <label class="calculator__label" for="distancia" style="text-align:left; font-size:1.25rem;">Distância (km):</label>
+                    <input class="calculator__input" type="number" id="distancia" name="distancia" readonly placeholder="Será calculada automaticamente" aria-label="Distância" min="0" style="font-family:'Oswald',sans-serif;">
+                    <p class="calculator__help-text">A distância será preenchida automaticamente.</p>
+                </div>
+
+                <div class="calculator__group">
+                    <label class="calculator__checkbox-label" for="distancia-manual">
+                        <input type="checkbox" id="distancia-manual" name="distancia-manual"> Inserir distância manualmente
+                    </label>
+                </div>
+
+                <div class="calculator__group">
+                    <label>Modo de Transporte:</label>
+                    <div class="calculator__transport-grid">
+                        <div class="calculator__transport-option">
+                            <input type="radio" id="bicicleta" name="transporte" value="bicicleta" required>
+                            <label for="bicicleta"><span class="calculator__transport-icon">🚲</span><span class="calculator__transport-name">Bicicleta</span></label>
+                        </div>
+                        <div class="calculator__transport-option">
+                            <input type="radio" id="carro" name="transporte" value="carro">
+                            <label for="carro"><span class="calculator__transport-icon">🚗</span><span class="calculator__transport-name">Carro</span></label>
+                        </div>
+                        <div class="calculator__transport-option">
+                            <input type="radio" id="onibus" name="transporte" value="onibus">
+                            <label for="onibus"><span class="calculator__transport-icon">🚌</span><span class="calculator__transport-name">Ônibus</span></label>
+                        </div>
+                        <div class="calculator__transport-option">
+                            <input type="radio" id="caminhao" name="transporte" value="caminhao">
+                            <label for="caminhao"><span class="calculator__transport-icon">🚛</span><span class="calculator__transport-name">Caminhão</span></label>
+                        </div>
+                    </div>
+                </div>
+
+                <button type="submit" aria-label="Calcular Emissão" title="Calcular Emissão">Calcular Emissão</button>
+            </form>
+
+            <datalist id="lista-cidades">
+            </datalist>
+        </section>
+
+        <section id="resultados">
+            <h2 class="section-subtitle" style="text-align:left; font-size:1.5rem; color:#374151; font-weight:700;">Resultados</h2>
+            <div id="resultados-content"></div>
+        </section>
+
+        <section id="comparacao">
+            <h2 class="section-subtitle" style="text-align:left; font-size:1.5rem; color:#374151; font-weight:700;">Comparação</h2>
+            <div id="comparacao-content"></div>
+        </section>
+
+        <section id="creditos-carbono">
+            <h2 class="section-subtitle" style="text-align:left; font-size:1.5rem; color:#374151; font-weight:700;">Créditos de Carbono</h2>
+            <div id="creditos-carbono-content"></div>
+        </section>
+    </main>
+
+    <footer>
+        <p>Desenvolvido com ❤️ | Projeto de Vitoria Leão para DIO</p>
+        <p class="footer-quote">La strada è piú dura quando stai puntando al cielo (Maneskin).</p>
+    </footer>
+
+    <script src="js/routes-data.js"></script>
+    <script src="js/config.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/calculator.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
